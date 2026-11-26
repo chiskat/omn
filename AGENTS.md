@@ -52,7 +52,7 @@ omn/
 ├── skills/                   # 此仓库对外提供的所有 Agent Skills
 │   └── how-to-use-omn/       # 此仓库对外提供的 Agent Skill - "how-to-use-omn"
 ├── src/                      # 源代码
-│   ├── lib/                  # 工具函数库（各函数的实现）
+│   ├── core/                 # 工具函数库（各函数的实现）
 │   ├── misc/                 # 杂项
 │   └── index.ts              # 入口文件
 ├── tests/                    # 测试文件（结构与 src 对应）

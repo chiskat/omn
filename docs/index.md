@@ -4,7 +4,7 @@ layout: home
 
 hero:
   name: 'Omn'
-  text: '实用、轻量、独特的 JavaScript 工具集'
+  text: '实用、轻量、独特的 JS / Hooks 工具集'
   tagline: ''
   image:
     src: /logo.svg

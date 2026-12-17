@@ -1,12 +1,14 @@
 ---
 name: how-to-use-omn
-description: omn 是一个 JavaScript 工具函数合集，它可以：组装/遍历/转换树形结构数据；管理以日/周/月为周期的函数触发；处理字符串/对象/FormData；等待/轮询/重试，还有很多独特的工具函数。
+description: omn 是一个 JavaScript 工具函数合集以及 React/Vue Hooks 合集。它可以：组装/遍历/转换树形结构数据；管理以日/周/月为周期的函数触发；处理字符串/对象/FormData；等待/轮询/重试。还有很多独特的工具函数。
 license: MIT
 ---
 
 # 简介
 
-`omn` 是一个提供独特和实用工具函数的 npm 库——就像 `lodash`、`ramda` 等库一样，但它提供了独一无二的功能。`omn` 提供 ES Module、CommonJS、UMD 格式的导出，自带 TypeScript 类型定义和完善的 JSDoc 文档，无副作用且支持 TreeShaking。
+`omn` 是一个提供独特和实用工具函数的 npm 库——就像 `lodash`、`ramda` 等库一样，但它提供了独一无二的功能，还为 React 或 Vue 开发者提供多种 Hook 工具。
+
+`omn` 同时提供 ES Module、CommonJS、UMD 格式的导出，自带 TypeScript 类型定义和完善的 JSDoc 文档，无副作用且支持 TreeShaking。
 
 # 安装
 
@@ -57,3 +59,11 @@ npm add omn
 - [`listToTree`](./references/tree/list-to-tree.md): 将数组组装成树结构
 - [`mapTree`](./references/tree/map-tree.md): 对树结构的每个节点执行转换
 - [`traverseTree`](./references/tree/traverse-tree.md): 遍历树结构的每个节点
+
+## React
+
+- [`useMounted`](./references/react/use-mounted.md): 当前组件是否已被挂载到客户端
+
+## Vue
+
+- [`useMounted`](./references/vue/use-mounted.md): 当前组件是否已被挂载到客户端

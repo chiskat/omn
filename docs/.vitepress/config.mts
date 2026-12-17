@@ -17,7 +17,7 @@ export default defineConfig({
     },
   },
   title: 'Omn',
-  description: '实用、轻量、独特的 JavaScript 工具集',
+  description: '实用、轻量、独特的 JS / Hooks 工具集',
   lang: 'zh-CN',
   head: [['link', { rel: 'icon', href: '/logo.svg' }]],
   lastUpdated: true,
@@ -91,6 +91,16 @@ export default defineConfig({
             { text: 'mapTree', link: '/guide/tree/map-tree' },
             { text: 'traverseTree', link: '/guide/tree/traverse-tree' },
           ],
+        },
+        {
+          text: 'React',
+          collapsed: true,
+          items: [{ text: 'useMounted', link: '/guide/react/use-mounted' }],
+        },
+        {
+          text: 'Vue',
+          collapsed: true,
+          items: [{ text: 'useMounted', link: '/guide/vue/use-mounted' }],
         },
         {
           text: '杂项',

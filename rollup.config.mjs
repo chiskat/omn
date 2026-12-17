@@ -13,7 +13,6 @@ export default defineConfig([
     output: { file: 'dist/index.d.ts', format: 'es' },
     plugins: [del({ targets: './dist/*' }), dts()],
   },
-
   {
     input: 'src/index.ts',
     output: [
@@ -22,10 +21,38 @@ export default defineConfig([
     ],
     plugins: [typescript({ declaration: false }), nodeResolve(), json(), commonjs()],
   },
-
   {
     input: 'src/index.ts',
     output: { format: 'umd', file: './dist/index.umd.js', extend: true, name: 'omn' },
     plugins: [typescript({ declaration: false }), nodeResolve(), json(), commonjs(), terser()],
+  },
+
+  {
+    input: 'src/react.ts',
+    output: { file: 'dist/react.d.ts', format: 'es' },
+    plugins: [dts({ respectExternal: true })],
+  },
+  {
+    input: 'src/vue.ts',
+    output: { file: 'dist/vue.d.ts', format: 'es' },
+    plugins: [dts({ respectExternal: true })],
+  },
+  {
+    input: 'src/react.ts',
+    external: ['react'],
+    output: [
+      { format: 'cjs', file: './dist/react.cjs.js' },
+      { format: 'es', file: './dist/react.esm.js' },
+    ],
+    plugins: [typescript({ declaration: false }), nodeResolve(), json(), commonjs()],
+  },
+  {
+    input: 'src/vue.ts',
+    external: ['vue'],
+    output: [
+      { format: 'cjs', file: './dist/vue.cjs.js' },
+      { format: 'es', file: './dist/vue.esm.js' },
+    ],
+    plugins: [typescript({ declaration: false }), nodeResolve(), json(), commonjs()],
   },
 ])

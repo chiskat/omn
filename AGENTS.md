@@ -4,7 +4,7 @@
 
 # 项目背景
 
-这是 `omn` 源代码仓库，它将以 `omn` 作为包名发布到 npm，它是一个类似于 `lodash` 的工具函数包。
+这是 `omn` 源代码仓库，它将以 `omn` 作为包名发布到 npm，它是一个类似于 `lodash` 的工具函数包，也提供 React Hooks 和 Vue Hooks。
 
 核心特性：
 
@@ -47,8 +47,8 @@ pnpm docs:build   # 打包编译 Vitepress 文档
 ```
 omn/
 ├── docs/                     # Vitepress 根目录
-│   ├── .vitepress/           # Vitepress 配置目录
-│   │   └── config.mts        # Vitepress 配置文件
+│   └── .vitepress/           # Vitepress 配置目录
+│       └── config.mts        # Vitepress 配置文件
 ├── skills/                   # 此仓库对外提供的所有 Agent Skills
 │   └── how-to-use-omn/       # 此仓库对外提供的 Agent Skill - "how-to-use-omn"
 ├── src/                      # 源代码

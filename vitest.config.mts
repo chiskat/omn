@@ -8,7 +8,7 @@ export default defineConfig({
         extends: true,
         test: {
           include: ['tests/**/*.test.ts'],
-          exclude: ['tests/**/*.browser.test.ts'],
+          exclude: ['tests/**/*.browser.test.ts', 'tests/react/**/*.test.ts', 'tests/vue/**/*.test.ts'],
           name: 'Node',
           environment: 'node',
         },
@@ -17,7 +17,7 @@ export default defineConfig({
         extends: true,
         test: {
           include: ['tests/**/*.test.ts'],
-          exclude: ['tests/**/*.node.test.ts'],
+          exclude: ['tests/**/*.node.test.ts', 'tests/react/**/*.test.ts', 'tests/vue/**/*.test.ts'],
           name: 'Browser',
           browser: {
             enabled: true,
@@ -27,6 +27,22 @@ export default defineConfig({
             ui: false,
             screenshotFailures: false,
           },
+        },
+      },
+      {
+        extends: true,
+        test: {
+          include: ['tests/react/**/*.test.ts'],
+          name: 'React',
+          environment: 'jsdom',
+        },
+      },
+      {
+        extends: true,
+        test: {
+          include: ['tests/vue/**/*.test.ts'],
+          name: 'Vue',
+          environment: 'jsdom',
         },
       },
     ],

@@ -45,6 +45,7 @@ export default defineConfig({
           items: [
             { text: 'asList', link: '/guide/common/as-list' },
             { text: 'highlightSplit', link: '/guide/common/highlight-split' },
+            { text: 'intersperse', link: '/guide/common/intersperse' },
             { text: 'isEnvOn', link: '/guide/common/is-env-on' },
             { text: 'noNull', link: '/guide/common/no-null' },
             { text: 'result', link: '/guide/common/result' },

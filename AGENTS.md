@@ -54,7 +54,11 @@ omn/
 ├── src/                      # 源代码
 │   ├── core/                 # 工具函数库（各函数的实现）
 │   ├── misc/                 # 杂项
-│   └── index.ts              # 入口文件
+│   ├── react/                # React Hooks（各 Hooks 的实现）
+│   ├── vue/                  # Vue Hooks（各 Hooks 的实现）
+│   ├── index.ts              # 入口文件
+│   ├── react.ts              # React 入口文件
+│   └── vue.ts                # Vue 入口文件
 ├── tests/                    # 测试文件（结构与 src 对应）
 ├── .prettierrc               # Prettier 配置
 ├── eslint.config.mjs         # ESLint 配置

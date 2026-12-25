@@ -21,6 +21,23 @@ export interface IntersperseSeparatorContext<T> {
 }
 
 /**
+ * 函数形式的分隔符，会在每两个相邻元素之间调用，返回值作为该位置的插入元素
+ *
+ * @template T 数组元素的类型
+ * @template S 插入元素的类型
+ * @example
+ * intersperse(['a', 'b', 'c'], (index, { prev, next }) => `${prev}-${next}@${index}`)
+ * // → ['a', 'a-b@0', 'b', 'b-c@1', 'c']
+ */
+export type IntersperseSeparatorFactory<T, S> = (
+  /** 当前插入位置左侧元素在输入数组中的索引号，从 `0` 开始 */
+  index: number,
+
+  /** 当前插入位置的上下文信息 */
+  context: IntersperseSeparatorContext<T>
+) => S
+
+/**
  * 在数组的每两个相邻元素之间插入一个指定元素，返回新数组
  *
  * 也支持传入函数，会在每次插入时调用：第一个参数为当前插入位置的索引；第二个参数为包含上下文信息的对象；返回值作为该位置的插入元素。
@@ -30,7 +47,7 @@ export interface IntersperseSeparatorContext<T> {
  * @template T 数组元素的类型
  * @template S 插入元素的类型
  * @param input 输入的数组
- * @param separator 插入到每两个相邻元素之间的元素，或是按插入位置生成插入元素的函数
+ * @param separator 插入到每两个相邻元素之间的元素，或是按插入位置生成插入元素的函数（类型为 `IntersperseSeparatorFactory`）
  * @param options 可选的配置参数
  * @returns 插入元素后的新数组
  * @example
@@ -59,13 +76,13 @@ export interface IntersperseSeparatorContext<T> {
  */
 export function intersperse<T, S>(
   input: readonly T[],
-  separator: (index: number, context: IntersperseSeparatorContext<T>) => S,
+  separator: IntersperseSeparatorFactory<T, S>,
   options?: IntersperseOptions
 ): (T | S)[]
 export function intersperse<T, S = T>(input: readonly T[], separator: S, options?: IntersperseOptions): (T | S)[]
 export function intersperse<T, S>(
   input: readonly T[],
-  separator: S | ((index: number, context: IntersperseSeparatorContext<T>) => S),
+  separator: S | IntersperseSeparatorFactory<T, S>,
   options?: IntersperseOptions
 ): (T | S)[] {
   if (!Array.isArray(input)) {
@@ -85,7 +102,7 @@ export function intersperse<T, S>(
   for (let idx = 0; idx < input.length; ++idx) {
     if (idx > 0) {
       const separatorValue = isFactory
-        ? (separator as (index: number, context: IntersperseSeparatorContext<T>) => S)(separatorIndex++, {
+        ? (separator as IntersperseSeparatorFactory<T, S>)(separatorIndex++, {
             prev: input[idx - 1],
             next: input[idx],
             newIndex: result.length,

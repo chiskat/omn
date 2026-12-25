@@ -1,7 +1,7 @@
 # `intersperse` <Badge type="tip" text="1.4.0" />
 
 ```typescript
-import { intersperse } from 'omn'
+import { intersperse, type IntersperseSeparatorFactory } from 'omn'
 ```
 
 在数组的每两个相邻元素之间插入一个指定元素，返回新数组。
@@ -91,23 +91,23 @@ function TagList() {
 ```typescript
 function intersperse<T, S>(
   input: readonly T[],
-  separator: S | ((index: number, context: IntersperseSeparatorContext<T>) => S),
+  separator: S | IntersperseSeparatorFactory<T, S>,
   options?: IntersperseOptions
 ): (T | S)[]
 ```
 
-| 参数        | 类型                                                                   | 默认值 | 说明                                                           |
-| ----------- | ---------------------------------------------------------------------- | ------ | -------------------------------------------------------------- |
-| `input`     | `T[]`                                                                  | -      | 输入数组                                                       |
-| `separator` | `S \| ((index: number, context: IntersperseSeparatorContext<T>) => S)` | -      | 插入到每两个相邻元素之间的元素，或按插入位置生成插入元素的函数 |
-| `options`   | `IntersperseOptions`                                                   | -      | 可选的配置项                                                   |
+| 参数        | 类型                                     | 默认值 | 说明                                                           |
+| ----------- | ---------------------------------------- | ------ | -------------------------------------------------------------- |
+| `input`     | `T[]`                                    | -      | 输入数组                                                       |
+| `separator` | `S \| IntersperseSeparatorFactory<T, S>` | -      | 插入到每两个相邻元素之间的元素，或按插入位置生成插入元素的函数 |
+| `options`   | `IntersperseOptions`                     | -      | 可选的配置项                                                   |
 
 ### `separator` 参数
 
-函数签名：
+如果是函数形式，函数签名：
 
 ```typescript
-type SeparatorFn = (index: number, context: IntersperseSeparatorContext<T>) => S
+type IntersperseSeparatorFactory<T, S> = (index: number, context: IntersperseSeparatorContext<T>) => S
 ```
 
 | 参数      | 类型                          | 说明                               |

@@ -1,6 +1,6 @@
 import { mapValues, pickBy } from 'lodash-es'
 
-import { OmnError } from '../misc/OmnError'
+import { OmnError } from '../misc/omn-error'
 
 export interface NoNullOptions {
   /** 跳过处理某些字段 */

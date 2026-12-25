@@ -1,4 +1,4 @@
-import { OmnError } from '../../misc/OmnError'
+import { OmnError } from '../../misc/omn-error'
 
 export interface LengthOfEnOptions {
   /** 开启此配置项后，全角标点符号将不会被当做 2 个字符长度，默认 `false` */

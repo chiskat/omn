@@ -1,4 +1,4 @@
-import { OmnError } from '../../misc/OmnError'
+import { OmnError } from '../../misc/omn-error'
 
 export interface MapTreeOptions<Children extends string = 'children', NewChildren extends string = Children> {
   /** 子节点使用的字段名，默认 `"children"` */

@@ -1,4 +1,4 @@
-import { OmnError } from '../misc/OmnError'
+import { OmnError } from '../misc/omn-error'
 
 export interface AutoNameOptions {
   /** 重名需要编号时的起始编号，默认 `1`，必须为非负整数 */

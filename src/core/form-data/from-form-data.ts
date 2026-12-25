@@ -1,7 +1,7 @@
 import { set } from 'lodash-es'
 
 import { metadataKey, type FormDataMetadata } from './_utils'
-import { OmnError } from '../../misc/OmnError'
+import { OmnError } from '../../misc/omn-error'
 
 export interface FromFormDataOptions {
   /** 元数据字段名，默认为 `__OMN_META__` */

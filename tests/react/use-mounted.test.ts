@@ -3,7 +3,7 @@ import { createRoot, hydrateRoot, type Root } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { afterEach, describe, expect, test } from 'vitest'
 
-import { useMounted } from '../../src/react/useMounted'
+import { useMounted } from '../../src/react/use-mounted'
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 

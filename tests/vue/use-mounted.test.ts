@@ -2,7 +2,7 @@ import { renderToString } from '@vue/server-renderer'
 import { afterEach, describe, expect, test } from 'vitest'
 import { createApp, createSSRApp, h, nextTick } from 'vue'
 
-import { useMounted } from '../../src/vue/useMounted'
+import { useMounted } from '../../src/vue/use-mounted'
 
 describe(`useMounted`, () => {
   let app: ReturnType<typeof createApp> | undefined

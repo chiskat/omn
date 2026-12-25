@@ -1,5 +1,5 @@
-export { fromFormData, type FromFormDataOptions } from './core/form-data/fromFormData'
-export { toFormData, type ToFormDataOptions } from './core/form-data/toFormData'
+export { fromFormData, type FromFormDataOptions } from './core/form-data/from-form-data'
+export { toFormData, type ToFormDataOptions } from './core/form-data/to-form-data'
 
 export { regular, type RegularOptions } from './core/regular/regular'
 export { daily, type DailyOptions } from './core/regular/daily'
@@ -10,31 +10,31 @@ export {
   encodeURIComponentFixed,
   setupEncodeURIComponentPolyfill,
   cancelEncodeURIComponentPolyfill,
-} from './core/text/encodeURIComponentFixed'
-export { formatPhoneNumber, type FormatPhoneNumberOptions } from './core/text/formatPhoneNumber'
-export { lengthOfEn, type LengthOfEnOptions } from './core/text/lengthOfEn'
-export { tagTemplate } from './core/text/tagTemplate'
-export { toEndsWith } from './core/text/toEndsWith'
-export { toStartsWith } from './core/text/toStartsWith'
+} from './core/text/encode-uri-component-fixed'
+export { formatPhoneNumber, type FormatPhoneNumberOptions } from './core/text/format-phone-number'
+export { lengthOfEn, type LengthOfEnOptions } from './core/text/length-of-en'
+export { tagTemplate } from './core/text/tag-template'
+export { toEndsWith } from './core/text/to-ends-with'
+export { toStartsWith } from './core/text/to-starts-with'
 
-export { listToTree, type ListToTreeOptions } from './core/tree/listToTree'
-export { mapTree, type MapTreeOptions } from './core/tree/mapTree'
-export { traverseTree, type TraverseTreeOptions } from './core/tree/traverseTree'
+export { listToTree, type ListToTreeOptions } from './core/tree/list-to-tree'
+export { mapTree, type MapTreeOptions } from './core/tree/map-tree'
+export { traverseTree, type TraverseTreeOptions } from './core/tree/traverse-tree'
 
-export { asList } from './core/asList'
-export { autoName, type AutoNameOptions, type AutoNameChecker, type AutoNameFormatter } from './core/autoName'
-export { highlightSplit, type HighlightSplitOptions } from './core/highlightSplit'
+export { asList } from './core/as-list'
+export { autoName, type AutoNameOptions, type AutoNameChecker, type AutoNameFormatter } from './core/auto-name'
+export { highlightSplit, type HighlightSplitOptions } from './core/highlight-split'
 export {
   intersperse,
   type IntersperseOptions,
   type IntersperseSeparatorContext,
   type IntersperseSeparatorFactory,
 } from './core/intersperse'
-export { isEnvOn, type IsEnvOnOptions } from './core/isEnvOn'
-export { noNull, type NoNullOptions } from './core/noNull'
+export { isEnvOn, type IsEnvOnOptions } from './core/is-env-on'
+export { noNull, type NoNullOptions } from './core/no-null'
 export { result } from './core/result'
 export { retry, type RetryResult, type RetryOptions } from './core/retry'
 export { shallow, type ShallowOptions } from './core/shallow'
 export { sleep } from './core/sleep'
 
-export { OmnError } from './misc/OmnError'
+export { OmnError } from './misc/omn-error'

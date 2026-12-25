@@ -1,1 +1,1 @@
-export { useMounted } from './vue/useMounted'
+export { useMounted } from './vue/use-mounted'

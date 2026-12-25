@@ -1,1 +1,1 @@
-export { useMounted } from './react/useMounted'
+export { useMounted } from './react/use-mounted'

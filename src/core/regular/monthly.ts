@@ -2,7 +2,7 @@ import { addMonths, getDaysInMonth, set } from 'date-fns'
 import { isInteger } from 'lodash-es'
 
 import { loadState, parseTime, saveState } from './_utils'
-import { OmnError } from '../../misc/OmnError'
+import { OmnError } from '../../misc/omn-error'
 
 /** 每月函数触发器的配置项 */
 export interface MonthlyOptions {

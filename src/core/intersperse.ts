@@ -1,4 +1,4 @@
-import { OmnError } from '../misc/OmnError'
+import { OmnError } from '../misc/omn-error'
 
 export interface IntersperseOptions {
   /**

@@ -22,6 +22,7 @@ export { mapTree, type MapTreeOptions } from './core/tree/mapTree'
 export { traverseTree, type TraverseTreeOptions } from './core/tree/traverseTree'
 
 export { asList } from './core/asList'
+export { autoName, type AutoNameOptions, type AutoNameChecker, type AutoNameFormatter } from './core/autoName'
 export { highlightSplit, type HighlightSplitOptions } from './core/highlightSplit'
 export { intersperse, type IntersperseOptions, type IntersperseSeparatorContext } from './core/intersperse'
 export { isEnvOn, type IsEnvOnOptions } from './core/isEnvOn'

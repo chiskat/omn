@@ -44,6 +44,7 @@ export default defineConfig({
           collapsed: true,
           items: [
             { text: 'asList', link: '/guide/common/as-list' },
+            { text: 'autoName', link: '/guide/common/auto-name' },
             { text: 'highlightSplit', link: '/guide/common/highlight-split' },
             { text: 'intersperse', link: '/guide/common/intersperse' },
             { text: 'isEnvOn', link: '/guide/common/is-env-on' },

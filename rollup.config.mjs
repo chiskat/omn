@@ -30,12 +30,12 @@ export default defineConfig([
   {
     input: 'src/react.ts',
     output: { file: 'dist/react.d.ts', format: 'es' },
-    plugins: [dts({ respectExternal: true })],
+    plugins: [dts({ compilerOptions: { preserveSymlinks: false } })],
   },
   {
     input: 'src/vue.ts',
     output: { file: 'dist/vue.d.ts', format: 'es' },
-    plugins: [dts({ respectExternal: true })],
+    plugins: [dts({ compilerOptions: { preserveSymlinks: false } })],
   },
   {
     input: 'src/react.ts',

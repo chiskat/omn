@@ -1,5 +1,3 @@
-'use client'
-
 import { noop } from 'lodash-es'
 import { useSyncExternalStore } from 'react'
 

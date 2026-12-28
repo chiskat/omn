@@ -1,7 +1,7 @@
 # `intersperse` <Badge type="tip" text="1.4.0" />
 
 ```typescript
-import { intersperse, type IntersperseSeparatorFactory } from 'omn'
+import { intersperse } from 'omn'
 ```
 
 在数组的每两个相邻元素之间插入一个指定元素，返回新数组。

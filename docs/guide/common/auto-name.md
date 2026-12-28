@@ -1,7 +1,7 @@
 # `autoName` <Badge type="tip" text="1.4.0" />
 
 ```typescript
-import { autoName, type AutoNameChecker, type AutoNameFormatter } from 'omn'
+import { autoName } from 'omn'
 ```
 
 为文件、项目等命名时，如果重名则自动添加后缀，例如 “新建文件夹(1)”。

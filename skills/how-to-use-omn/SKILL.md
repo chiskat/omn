@@ -61,10 +61,12 @@ npm add omn
 
 ## React
 
+- [`useFresh`](./references/react/use-fresh.md): 类似 `useMemo`，但可被定时或窗口重新可见时自动重新计算
 - [`useMounted`](./references/react/use-mounted.md): 当前组件是否已被挂载到客户端
 
 ## Vue
 
+- [`useFresh`](./references/vue/use-fresh.md): 类似 `computed`，但可被定时或窗口重新可见时自动重新计算
 - [`useMounted`](./references/vue/use-mounted.md): 当前组件是否已被挂载到客户端
 
 ## 其它

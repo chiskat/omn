@@ -98,12 +98,18 @@ export default defineConfig({
         {
           text: 'React',
           collapsed: true,
-          items: [{ text: 'useMounted', link: '/guide/react/use-mounted' }],
+          items: [
+            { text: 'useFresh', link: '/guide/react/use-fresh' },
+            { text: 'useMounted', link: '/guide/react/use-mounted' },
+          ],
         },
         {
           text: 'Vue',
           collapsed: true,
-          items: [{ text: 'useMounted', link: '/guide/vue/use-mounted' }],
+          items: [
+            { text: 'useFresh', link: '/guide/vue/use-fresh' },
+            { text: 'useMounted', link: '/guide/vue/use-mounted' },
+          ],
         },
         {
           text: '其它',

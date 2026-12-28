@@ -1,0 +1,1 @@
+../../../../docs/guide/text/truncate.md

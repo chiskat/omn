@@ -83,6 +83,7 @@ export default defineConfig({
             { text: 'tagTemplate', link: '/guide/text/tag-template' },
             { text: 'toEndsWith', link: '/guide/text/to-ends-with' },
             { text: 'toStartsWith', link: '/guide/text/to-starts-with' },
+            { text: 'truncate', link: '/guide/text/truncate' },
           ],
         },
         {

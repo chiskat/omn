@@ -16,6 +16,7 @@ export { lengthOfEn, type LengthOfEnOptions } from './core/text/length-of-en'
 export { tagTemplate } from './core/text/tag-template'
 export { toEndsWith } from './core/text/to-ends-with'
 export { toStartsWith } from './core/text/to-starts-with'
+export { truncate, type TruncateFormatter, type TruncateOptions } from './core/text/truncate'
 
 export { listToTree, type ListToTreeOptions } from './core/tree/list-to-tree'
 export { mapTree, type MapTreeOptions } from './core/tree/map-tree'

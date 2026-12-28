@@ -55,6 +55,7 @@ npm add omn
 - [`tagTemplate`](./references/text/tag-template.md): 保留缩进的同时移除多行文本开头和结尾的空格
 - [`toEndsWith`](./references/text/to-ends-with.md): 确保字符串的尾缀，没有则加上
 - [`toStartsWith`](./references/text/to-starts-with.md): 确保字符串的前缀，没有则加上
+- [`truncate`](./references/text/truncate.md): 如果输入字符串超出指定长度，则截断并添加省略提示语
 
 ## 树形结构
 

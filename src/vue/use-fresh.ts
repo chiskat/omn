@@ -19,14 +19,14 @@ export type { UseFreshOptions } from '../shared/use-fresh-options'
  * const now = useFresh(() => Date.now(), { interval: 1000 })
  *
  * // 页面重新可见或窗口重新获得焦点时，重新读取本地存储
- * const token = useFresh(() => localStorage.getItem('token'), { revalidateOnFocus: true })
+ * const token = useFresh(() => localStorage.getItem('token'), { refreshOnFocus: true })
  */
 export function useFresh<T>(getter: () => T, options?: UseFreshOptions): ComputedRef<T> {
   if (typeof getter !== 'function') {
     throw new OmnError(useFresh.name, '输入参数 "getter" 仅支持函数类型。')
   }
 
-  const { interval, revalidateOnFocus } = resolveUseFreshOptions(options)
+  const { interval, refreshOnFocus } = resolveUseFreshOptions(options)
 
   const version = ref(0)
 
@@ -52,7 +52,7 @@ export function useFresh<T>(getter: () => T, options?: UseFreshOptions): Compute
       timer = setInterval(revalidate, interval)
     }
 
-    if (revalidateOnFocus) {
+    if (refreshOnFocus) {
       document.addEventListener('visibilitychange', handleVisibilityChange)
       window.addEventListener('focus', revalidate)
     }

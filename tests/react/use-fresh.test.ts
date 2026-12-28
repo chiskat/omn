@@ -136,11 +136,11 @@ describe(`useFresh`, () => {
     expect(container.textContent).toBe('1')
   })
 
-  test(`开启 revalidateOnFocus 后，页面重新获得焦点时重新计算`, async () => {
+  test(`开启 refreshOnFocus 后，页面重新获得焦点时重新计算`, async () => {
     let calls = 0
 
     function TestComponent() {
-      const value = useFresh(() => ++calls, [], { revalidateOnFocus: true })
+      const value = useFresh(() => ++calls, [], { refreshOnFocus: true })
       return createElement('span', null, String(value))
     }
 
@@ -154,7 +154,7 @@ describe(`useFresh`, () => {
     expect(container.textContent).toBe('2')
   })
 
-  test(`开启 revalidateOnFocus 后，页面重新可见时重新计算，不可见时不重新计算`, async () => {
+  test(`开启 refreshOnFocus 后，页面重新可见时重新计算，不可见时不重新计算`, async () => {
     let calls = 0
     let visibilityState: DocumentVisibilityState = 'hidden'
     Object.defineProperty(document, 'visibilityState', {
@@ -163,7 +163,7 @@ describe(`useFresh`, () => {
     })
 
     function TestComponent() {
-      const value = useFresh(() => ++calls, [], { revalidateOnFocus: true })
+      const value = useFresh(() => ++calls, [], { refreshOnFocus: true })
       return createElement('span', null, String(value))
     }
 
@@ -202,7 +202,7 @@ describe(`useFresh`, () => {
 
   test(`卸载后停止定时器并移除事件监听`, () => {
     function TestComponent() {
-      const value = useFresh(() => 'omn', [], { interval: 1000, revalidateOnFocus: true })
+      const value = useFresh(() => 'omn', [], { interval: 1000, refreshOnFocus: true })
       return createElement('span', null, value)
     }
 
@@ -226,7 +226,7 @@ describe(`useFresh`, () => {
     const windowListener = vi.spyOn(window, 'addEventListener')
 
     function TestComponent() {
-      const value = useFresh(() => 'omn', [], { interval: 1000, revalidateOnFocus: true })
+      const value = useFresh(() => 'omn', [], { interval: 1000, refreshOnFocus: true })
       return createElement('span', null, value)
     }
 
@@ -282,8 +282,8 @@ describe(`useFresh`, () => {
       expect(renderWithOptions({ interval })).toThrow(OmnError)
     }
 
-    for (const revalidateOnFocus of [1, 'true', null]) {
-      expect(renderWithOptions({ revalidateOnFocus })).toThrow(OmnError)
+    for (const refreshOnFocus of [1, 'true', null]) {
+      expect(renderWithOptions({ refreshOnFocus })).toThrow(OmnError)
     }
   })
 

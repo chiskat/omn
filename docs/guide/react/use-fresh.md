@@ -6,7 +6,7 @@ import { useFresh } from 'omn/react'
 
 类似 `useMemo` 的记忆化 Hook，但会在特定时机重新计算结果值。
 
-默认行为与 `useMemo` 一致：仅在依赖项变化时重新计算。通过配置项 `interval` 可开启定时重新计算；通过配置项 `revalidateOnFocus` 可控制在浏览器页面重新可见或窗口重新获得焦点时是否重新计算（默认关闭）。
+默认行为与 `useMemo` 一致：仅在依赖项变化时重新计算。通过配置项 `interval` 可开启定时重新计算；通过配置项 `refreshOnFocus` 可控制在浏览器页面重新可见或窗口重新获得焦点时是否重新计算（默认关闭）。
 
 ## 示例
 
@@ -20,7 +20,7 @@ function Clock() {
 }
 ```
 
-开启 `revalidateOnFocus` 配置项后，页面重新可见时会重新计算：
+开启 `refreshOnFocus` 配置项后，页面重新可见时会重新计算：
 
 ::: code-group
 
@@ -35,7 +35,7 @@ function TokenViewer() {
 ```tsx [开启后]
 function TokenViewer() {
   const token = useFresh(() => localStorage.getItem('token'), [], {
-    revalidateOnFocus: true, // [!code highlight]
+    refreshOnFocus: true, // [!code highlight]
   })
 
   return <span>{token}</span>
@@ -63,11 +63,11 @@ function useFresh<T>(factory: () => T, deps: any[], options?: UseFreshOptions): 
 ```typescript
 interface UseFreshOptions {
   interval?: number
-  revalidateOnFocus?: boolean
+  refreshOnFocus?: boolean
 }
 ```
 
-| 字段                | 类型      | 默认值  | 说明                                                                  |
-| ------------------- | --------- | ------- | --------------------------------------------------------------------- |
-| `interval`          | `number`  | `0`     | 定时重新计算的时间间隔（毫秒），设置为 `0` 或省略则不启用定时重新计算 |
-| `revalidateOnFocus` | `boolean` | `false` | 浏览器页面重新可见或窗口重新获得焦点时是否重新计算                    |
+| 字段             | 类型      | 默认值  | 说明                                                                  |
+| ---------------- | --------- | ------- | --------------------------------------------------------------------- |
+| `interval`       | `number`  | `0`     | 定时重新计算的时间间隔（毫秒），设置为 `0` 或省略则不启用定时重新计算 |
+| `refreshOnFocus` | `boolean` | `false` | 浏览器页面重新可见或窗口重新获得焦点时是否重新计算                    |

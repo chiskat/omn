@@ -20,7 +20,7 @@ export type { UseFreshOptions } from '../shared/use-fresh-options'
  * const now = useFresh(() => Date.now(), [], { interval: 1000 })
  *
  * // 页面重新可见或窗口重新获得焦点时，重新读取本地存储
- * const token = useFresh(() => localStorage.getItem('token'), [], { revalidateOnFocus: true })
+ * const token = useFresh(() => localStorage.getItem('token'), [], { refreshOnFocus: true })
  */
 export function useFresh<T>(factory: () => T, deps: DependencyList, options?: UseFreshOptions): T {
   if (typeof factory !== 'function') {
@@ -29,7 +29,7 @@ export function useFresh<T>(factory: () => T, deps: DependencyList, options?: Us
     throw new OmnError(useFresh.name, '输入参数 "deps" 仅支持数组类型。')
   }
 
-  const { interval, revalidateOnFocus } = resolveUseFreshOptions(options)
+  const { interval, refreshOnFocus } = resolveUseFreshOptions(options)
 
   const [version, setVersion] = useState(0)
 
@@ -48,7 +48,7 @@ export function useFresh<T>(factory: () => T, deps: DependencyList, options?: Us
   }, [interval])
 
   useEffect(() => {
-    if (!revalidateOnFocus) {
+    if (!refreshOnFocus) {
       return
     }
 
@@ -69,7 +69,7 @@ export function useFresh<T>(factory: () => T, deps: DependencyList, options?: Us
       document.removeEventListener('visibilitychange', handleVisibilityChange)
       window.removeEventListener('focus', revalidate)
     }
-  }, [revalidateOnFocus])
+  }, [refreshOnFocus])
 
   return useMemo(factory, [...deps, version])
 }

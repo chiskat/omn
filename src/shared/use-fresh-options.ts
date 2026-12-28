@@ -5,7 +5,7 @@ export interface UseFreshOptions {
   interval?: number
 
   /** 浏览器页面重新可见或窗口重新获得焦点时是否重新计算，默认为 `false` */
-  revalidateOnFocus?: boolean
+  refreshOnFocus?: boolean
 }
 
 /**
@@ -19,13 +19,13 @@ export function resolveUseFreshOptions(options?: UseFreshOptions): Required<UseF
     throw new OmnError('useFresh', '配置项参数仅支持对象输入。')
   }
 
-  const { interval = 0, revalidateOnFocus = false } = options || {}
+  const { interval = 0, refreshOnFocus = false } = options || {}
 
   if (typeof interval !== 'number' || !Number.isFinite(interval) || interval < 0) {
     throw new OmnError('useFresh', '配置项 "interval" 仅支持非负有限数字。')
-  } else if (typeof revalidateOnFocus !== 'boolean') {
-    throw new OmnError('useFresh', '配置项 "revalidateOnFocus" 仅支持布尔值。')
+  } else if (typeof refreshOnFocus !== 'boolean') {
+    throw new OmnError('useFresh', '配置项 "refreshOnFocus" 仅支持布尔值。')
   }
 
-  return { interval, revalidateOnFocus }
+  return { interval, refreshOnFocus }
 }

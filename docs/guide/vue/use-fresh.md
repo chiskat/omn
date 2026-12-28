@@ -6,7 +6,7 @@ import { useFresh } from 'omn/vue'
 
 类似 `computed` 的记忆化 Hook，但会在特定时机重新计算结果值。
 
-默认行为与 `computed` 一致，会自动追踪 `getter` 中使用的响应式依赖，仅在其变化时重新计算。通过配置项 `interval` 可开启定时重新计算；通过配置项 `revalidateOnFocus` 可控制在浏览器页面重新可见或窗口重新获得焦点时是否重新计算。
+默认行为与 `computed` 一致，会自动追踪 `getter` 中使用的响应式依赖，仅在其变化时重新计算。通过配置项 `interval` 可开启定时重新计算；通过配置项 `refreshOnFocus` 可控制在浏览器页面重新可见或窗口重新获得焦点时是否重新计算。
 
 返回值是只读的 `ComputedRef`，在 Vue 模板中可以直接使用该 ref；在 JavaScript 中读取时，需要通过 `.value` 访问。
 
@@ -26,7 +26,7 @@ const now = useFresh(() => Date.now(), { interval: 1000 }) // [!code highlight]
 </template>
 ```
 
-开启 `revalidateOnFocus` 配置项后，页面重新可见时会重新计算：
+开启 `refreshOnFocus` 配置项后，页面重新可见时会重新计算：
 
 ::: code-group
 
@@ -47,7 +47,7 @@ const token = useFresh(() => localStorage.getItem('token'))
 import { useFresh } from 'omn/vue'
 
 const token = useFresh(() => localStorage.getItem('token'), {
-  revalidateOnFocus: true, // [!code highlight]
+  refreshOnFocus: true, // [!code highlight]
 })
 </script>
 
@@ -76,11 +76,11 @@ function useFresh<T>(getter: () => T, options?: UseFreshOptions): ComputedRef<T>
 ```typescript
 interface UseFreshOptions {
   interval?: number
-  revalidateOnFocus?: boolean
+  refreshOnFocus?: boolean
 }
 ```
 
-| 字段                | 类型      | 默认值  | 说明                                                                  |
-| ------------------- | --------- | ------- | --------------------------------------------------------------------- |
-| `interval`          | `number`  | `0`     | 定时重新计算的时间间隔（毫秒），设置为 `0` 或省略则不启用定时重新计算 |
-| `revalidateOnFocus` | `boolean` | `false` | 浏览器页面重新可见或窗口重新获得焦点时是否重新计算                    |
+| 字段             | 类型      | 默认值  | 说明                                                                  |
+| ---------------- | --------- | ------- | --------------------------------------------------------------------- |
+| `interval`       | `number`  | `0`     | 定时重新计算的时间间隔（毫秒），设置为 `0` 或省略则不启用定时重新计算 |
+| `refreshOnFocus` | `boolean` | `false` | 浏览器页面重新可见或窗口重新获得焦点时是否重新计算                    |

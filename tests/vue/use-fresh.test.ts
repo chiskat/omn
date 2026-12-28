@@ -130,12 +130,12 @@ describe(`useFresh`, () => {
     expect(container.textContent).toBe('1')
   })
 
-  test(`开启 revalidateOnFocus 后，页面重新获得焦点时重新计算`, async () => {
+  test(`开启 refreshOnFocus 后，页面重新获得焦点时重新计算`, async () => {
     let calls = 0
 
     const TestComponent = defineComponent({
       setup() {
-        const value = useFresh(() => ++calls, { revalidateOnFocus: true })
+        const value = useFresh(() => ++calls, { refreshOnFocus: true })
         return () => h('span', String(value.value))
       },
     })
@@ -149,7 +149,7 @@ describe(`useFresh`, () => {
     expect(container.textContent).toBe('2')
   })
 
-  test(`开启 revalidateOnFocus 后，页面重新可见时重新计算，不可见时不重新计算`, async () => {
+  test(`开启 refreshOnFocus 后，页面重新可见时重新计算，不可见时不重新计算`, async () => {
     let calls = 0
     let visibilityState: DocumentVisibilityState = 'hidden'
     Object.defineProperty(document, 'visibilityState', {
@@ -159,7 +159,7 @@ describe(`useFresh`, () => {
 
     const TestComponent = defineComponent({
       setup() {
-        const value = useFresh(() => ++calls, { revalidateOnFocus: true })
+        const value = useFresh(() => ++calls, { refreshOnFocus: true })
         return () => h('span', String(value.value))
       },
     })
@@ -202,7 +202,7 @@ describe(`useFresh`, () => {
 
     const TestComponent = defineComponent({
       setup() {
-        const value = useFresh(() => 'omn', { interval: 1000, revalidateOnFocus: true })
+        const value = useFresh(() => 'omn', { interval: 1000, refreshOnFocus: true })
         return () => h('span', value.value)
       },
     })
@@ -225,7 +225,7 @@ describe(`useFresh`, () => {
 
     const TestComponent = defineComponent({
       setup() {
-        const value = useFresh(() => 'omn', { interval: 1000, revalidateOnFocus: true })
+        const value = useFresh(() => 'omn', { interval: 1000, refreshOnFocus: true })
         return () => h('span', value.value)
       },
     })
@@ -260,8 +260,8 @@ describe(`useFresh`, () => {
       expect(mountWithOptions({ interval })).toThrow(OmnError)
     }
 
-    for (const revalidateOnFocus of [1, 'true', null]) {
-      expect(mountWithOptions({ revalidateOnFocus })).toThrow(OmnError)
+    for (const refreshOnFocus of [1, 'true', null]) {
+      expect(mountWithOptions({ refreshOnFocus })).toThrow(OmnError)
     }
   })
 

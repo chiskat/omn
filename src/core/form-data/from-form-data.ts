@@ -16,6 +16,7 @@ export interface FromFormDataOptions {
  *
  * 保持原始的对象结构，且其中的 `File` 和 `Blob` 会按原样还原到相应的位置。
  *
+ * @template T 还原后的对象类型
  * @param input 由 `toFormData` 创建的 `FormData`
  * @param options 可选的配置项
  * @returns 还原后的对象

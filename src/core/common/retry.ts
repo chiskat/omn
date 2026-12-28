@@ -25,6 +25,7 @@ export interface RetryOptions {
  *
  * 配置项全面，可指定结束条件、执行间隔、超时时间、最大执行次数、最大报错次数等；返回包含每一次运行结果的包装格式；可用于轮询、错误重试、循环执行等多种场景。
  *
+ * @template T 轮询函数的返回值类型
  * @param func 被轮询执行的函数输入
  * @param options 可选的配置参数
  * @returns 包装后的结果

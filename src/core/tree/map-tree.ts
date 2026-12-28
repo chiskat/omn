@@ -14,6 +14,10 @@ export interface MapTreeOptions<Children extends string = 'children', NewChildre
 /**
  * 转换树，每个节点都使用回调的返回值
  *
+ * @template MapResult 回调返回的新节点类型
+ * @template Data 原树节点的数据类型
+ * @template Children 原树子节点字段名
+ * @template NewChildren 新树子节点字段名
  * @param input 输入树
  * @param callback 对每个树节点调用之，返回值取代原本的节点
  * @param options 可选的配置参数

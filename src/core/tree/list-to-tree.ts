@@ -23,6 +23,8 @@ export interface ListToTreeOptions<Data = any, Children extends string = 'childr
 /**
  * 将数组转为树
  *
+ * @template Data 数组元素的数据类型
+ * @template Children 树中子节点字段名
  * @param input 输入的数组
  * @param options 可选的配置参数
  * @returns 输出的树

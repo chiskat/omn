@@ -15,6 +15,10 @@ export interface TraverseTreeOptions<Children extends string = 'children', NewCh
 /**
  * 遍历树，执行回调
  *
+ * @template MapResult 回调函数的返回值类型
+ * @template Data 原树节点的数据类型
+ * @template Children 原树子节点字段名
+ * @template NewChildren 新树子节点字段名
  * @param input 输入树
  * @param callback 要对每个节点调用的回调
  * @param options 可选的配置参数

@@ -17,6 +17,7 @@ export interface NoNullOptions {
  *
  * 注意：对数组和数组元素不起作用，即使开启了 `deep` 也一样。
  *
+ * @template T 输入对象的类型
  * @param input 对象输入
  * @param options 可选的配置参数
  * @returns 基于输入对象已剔除 `null` 字符的新对象

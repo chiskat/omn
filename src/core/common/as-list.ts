@@ -10,6 +10,7 @@ import { OmnError } from '../../shared/omn-error'
  * - 输入数组则直接返回，否则包装为单元素的数组返回；
  * - 自动处理 “Array-like 类数组” 格式，转为常规数组并返回。
  *
+ * @template T 数组元素的类型
  * @param input 输入的参数
  * @returns 始终返回数组
  * @example

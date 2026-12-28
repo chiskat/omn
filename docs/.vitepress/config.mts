@@ -106,9 +106,9 @@ export default defineConfig({
           items: [{ text: 'useMounted', link: '/guide/vue/use-mounted' }],
         },
         {
-          text: '杂项',
+          text: '其它',
           collapsed: true,
-          items: [{ text: 'OmnError', link: '/guide/misc/omn-error' }],
+          items: [{ text: 'OmnError', link: '/guide/shared/omn-error' }],
         },
       ],
     },

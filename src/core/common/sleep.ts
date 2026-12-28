@@ -1,4 +1,4 @@
-import { OmnError } from '../misc/omn-error'
+import { OmnError } from '../../shared/omn-error'
 
 /**
  * 等待一段时间，通常用于测试 loading 状态等场景

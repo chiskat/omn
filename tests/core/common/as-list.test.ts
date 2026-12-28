@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { asList } from '../../src'
+import { asList } from '../../../src'
 
 describe(`asList`, () => {
   test(`基础值输入`, () => {

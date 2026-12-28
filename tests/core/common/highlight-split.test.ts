@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { highlightSplit } from '../../src'
+import { highlightSplit } from '../../../src'
 
 describe(`highlightSplit`, () => {
   test(`字符串用法`, () => {

@@ -1,4 +1,4 @@
-import { OmnError } from '../../misc/omn-error'
+import { OmnError } from '../../shared/omn-error'
 
 /**
  * 截断时用于生成最终文本的格式化函数

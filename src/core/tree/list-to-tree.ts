@@ -1,6 +1,6 @@
 import { clone } from 'lodash-es'
 
-import { OmnError } from '../../misc/omn-error'
+import { OmnError } from '../../shared/omn-error'
 
 export interface ListToTreeOptions<Data = any, Children extends string = 'children'> {
   /** 元素标识属性的键，或是一个接受节点并返回标识符的函数，默认 `"id"`， */

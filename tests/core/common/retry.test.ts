@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
-import { retry } from '../../src'
+import { retry } from '../../../src'
 
 describe(`retry`, () => {
   beforeEach(() => void vi.useFakeTimers())

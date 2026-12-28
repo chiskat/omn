@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { result } from '../../src'
+import { result } from '../../../src'
 
 describe(`result`, () => {
   test(`非函数`, () => {

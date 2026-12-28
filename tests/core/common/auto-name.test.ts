@@ -1,6 +1,6 @@
 import { describe, expect, test, vi } from 'vitest'
 
-import { autoName, OmnError } from '../../src'
+import { autoName, OmnError } from '../../../src'
 
 describe(`autoName`, () => {
   test(`名称未被占用时直接返回原名称`, async () => {

@@ -44,9 +44,9 @@ omn/
 │   └── how-to-use-omn/       # 此仓库对外提供的 Agent Skill - "how-to-use-omn"
 ├── src/                      # 源代码
 │   ├── core/                 # 工具函数库（各函数的实现）
-│   ├── misc/                 # 杂项
 │   ├── react/                # React Hooks（各 Hooks 的实现）
 │   ├── vue/                  # Vue Hooks（各 Hooks 的实现）
+│   ├── shared/               # 共享内容
 │   ├── index.ts              # 入口文件
 │   ├── react.ts              # React 入口文件
 │   └── vue.ts                # Vue 入口文件

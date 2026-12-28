@@ -1,7 +1,7 @@
 import { isInteger } from 'lodash-es'
 
 import { sleep } from './sleep'
-import { OmnError } from '../misc/omn-error'
+import { OmnError } from '../../shared/omn-error'
 
 export interface RetryOptions {
   /** 每两次执行之间的间隔时间毫秒，默认为 `0` */

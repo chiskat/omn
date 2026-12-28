@@ -1,4 +1,4 @@
-import { OmnError } from '../../misc/omn-error'
+import { OmnError } from '../../shared/omn-error'
 
 /**
  * 处理多行字符串，保持缩进的同时去除每行多余的前导空格，去除首尾多余的换行；也可作 “标签模版” 用法

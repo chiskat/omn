@@ -1,6 +1,6 @@
 import { describe, expect, test, vi } from 'vitest'
 
-import { sleep } from '../../src'
+import { sleep } from '../../../src'
 
 describe(`sleep`, () => {
   test(`功能测试`, async () => {

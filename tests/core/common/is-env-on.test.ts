@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { isEnvOn } from '../../src'
+import { isEnvOn } from '../../../src'
 
 describe(`isEnvOn`, () => {
   test(`普通模式`, () => {

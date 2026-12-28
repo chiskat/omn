@@ -1,4 +1,4 @@
-import { OmnError } from '../../misc/omn-error'
+import { OmnError } from '../../shared/omn-error'
 
 interface RegularStorageData {
   reset: number

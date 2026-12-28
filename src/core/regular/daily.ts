@@ -1,7 +1,7 @@
 import { addDays, set } from 'date-fns'
 
 import { loadState, parseTime, saveState } from './_utils'
-import { OmnError } from '../../misc/omn-error'
+import { OmnError } from '../../shared/omn-error'
 
 /** 每日函数触发器的配置项 */
 export interface DailyOptions {

@@ -1,4 +1,4 @@
-import { OmnError } from '../../misc/omn-error'
+import { OmnError } from '../../shared/omn-error'
 
 /**
  * 确保字符串以指定前缀开头；如果已经以该前缀开头则直接返回，否则添加前缀

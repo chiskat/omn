@@ -1,6 +1,6 @@
 import { isPlainObject } from 'lodash-es'
 
-import { OmnError } from '../misc/omn-error'
+import { OmnError } from '../../shared/omn-error'
 
 export interface ShallowOptions {
   /** 保留的对象层级深度，仅支持正整数，根对象为第 1 层，默认为 `1` */

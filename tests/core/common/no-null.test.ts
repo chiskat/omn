@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { noNull } from '../../src'
+import { noNull } from '../../../src'
 
 describe(`noNull`, () => {
   const target = {

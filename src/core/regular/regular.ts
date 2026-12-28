@@ -1,4 +1,4 @@
-import { OmnError } from '../../misc/omn-error'
+import { OmnError } from '../../shared/omn-error'
 
 /** 周期触发类函数的基础配置项 */
 export interface RegularOptions {

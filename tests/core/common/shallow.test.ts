@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { OmnError, shallow } from '../../src'
+import { OmnError, shallow } from '../../../src'
 
 describe(`shallow`, () => {
   const target = {

@@ -4,7 +4,7 @@ import { renderToString as renderReactToString } from 'react-dom/server'
 import { describe, expect, test } from 'vitest'
 import { createApp, h } from 'vue'
 
-import { intersperse, OmnError } from '../../src'
+import { intersperse, OmnError } from '../../../src'
 
 // 为 Vue esm-bundler 构建声明特性标志，避免测试时输出警告
 Object.assign(globalThis, {

@@ -22,20 +22,20 @@ export { listToTree, type ListToTreeOptions } from './core/tree/list-to-tree'
 export { mapTree, type MapTreeOptions } from './core/tree/map-tree'
 export { traverseTree, type TraverseTreeOptions } from './core/tree/traverse-tree'
 
-export { asList } from './core/as-list'
-export { autoName, type AutoNameOptions, type AutoNameChecker, type AutoNameFormatter } from './core/auto-name'
-export { highlightSplit, type HighlightSplitOptions } from './core/highlight-split'
+export { asList } from './core/common/as-list'
+export { autoName, type AutoNameOptions, type AutoNameChecker, type AutoNameFormatter } from './core/common/auto-name'
+export { highlightSplit, type HighlightSplitOptions } from './core/common/highlight-split'
 export {
   intersperse,
   type IntersperseOptions,
   type IntersperseSeparatorContext,
   type IntersperseSeparatorFactory,
-} from './core/intersperse'
-export { isEnvOn, type IsEnvOnOptions } from './core/is-env-on'
-export { noNull, type NoNullOptions } from './core/no-null'
-export { result } from './core/result'
-export { retry, type RetryResult, type RetryOptions } from './core/retry'
-export { shallow, type ShallowOptions } from './core/shallow'
-export { sleep } from './core/sleep'
+} from './core/common/intersperse'
+export { isEnvOn, type IsEnvOnOptions } from './core/common/is-env-on'
+export { noNull, type NoNullOptions } from './core/common/no-null'
+export { result } from './core/common/result'
+export { retry, type RetryResult, type RetryOptions } from './core/common/retry'
+export { shallow, type ShallowOptions } from './core/common/shallow'
+export { sleep } from './core/common/sleep'
 
-export { OmnError } from './misc/omn-error'
+export { OmnError } from './shared/omn-error'

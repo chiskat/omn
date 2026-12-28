@@ -1,6 +1,6 @@
 import { escapeRegExp } from 'lodash-es'
 
-import { OmnError } from '../../misc/omn-error'
+import { OmnError } from '../../shared/omn-error'
 
 export interface FormatPhoneNumberOptions {
   /** `"format"` 参数中表示电话号码数字的占位符，默认为 `"x"` */

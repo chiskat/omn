@@ -31,10 +31,6 @@ npm add omn
 - [`shallow`](./references/common/shallow.md): 返回对象的浅拷贝，但仅在指定深度范围内保留浅层非嵌套对象的字段，排除嵌套对象的字段
 - [`sleep`](./references/common/sleep.md): 等待，一般用于模拟数据请求等耗时操作
 
-## 杂项
-
-- [`OmnError`](./references/misc/omn-error.md): 可用于判断某错误对象是否由 `omn` 抛出
-
 ## FormData
 
 - [`fromFormData`](./references/form-data/from-form-data.md): 与 `toFormData` 配套使用，将其生成的 `FormData` 还原为对象，保留原始结构和数据
@@ -70,3 +66,7 @@ npm add omn
 ## Vue
 
 - [`useMounted`](./references/vue/use-mounted.md): 当前组件是否已被挂载到客户端
+
+## 其它
+
+- [`OmnError`](./references/shared/omn-error.md): 可用于判断某错误对象是否由 `omn` 抛出

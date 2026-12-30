@@ -1,0 +1,57 @@
+name: Pre-Release
+
+permissions:
+  id-token: write
+  contents: write
+
+on:
+  push:
+    tags:
+      - 'v*-*'
+
+jobs:
+  publish-npm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org/
+          cache: pnpm
+
+      - run: npm i -g npm@~11.10.0
+
+      - run: npm i -g npm@latest
+
+      - run: pnpm i
+
+      - run: pnpm build
+
+      - name: Resolve npm dist-tag
+        id: dist-tag
+        run: |
+          # 从 v1.4.0-rc.1 这类 tag 中提取 rc / alpha / beta 作为 dist-tag
+          PRE="${GITHUB_REF_NAME#v}"
+          PRE="${PRE#*-}"
+          DIST_TAG="${PRE%%.*}"
+          if [ -z "$DIST_TAG" ]; then
+            echo "无法从 tag ${GITHUB_REF_NAME} 中提取预发布标识" >&2
+            exit 1
+          fi
+          echo "tag=${DIST_TAG}" >> "$GITHUB_OUTPUT"
+
+      - run: npm publish --tag ${{ steps.dist-tag.outputs.tag }}
+
+      - run: npx changelogithub --prerelease
+        env:
+          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}

@@ -69,6 +69,7 @@ npm add omn
 
 - [`useFresh`](./references/vue/use-fresh.md): 类似 `computed`，但可被定时或窗口重新可见时自动重新计算
 - [`useMounted`](./references/vue/use-mounted.md): 当前组件是否已被挂载到客户端
+- [`usePresenceState`](./references/vue/use-presence-state.md): 从布尔值来源派生出组件状态与过渡状态，配合延迟实现 DOM 渐入/渐出过渡动效
 
 ## 其它
 

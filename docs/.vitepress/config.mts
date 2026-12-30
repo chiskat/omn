@@ -110,6 +110,7 @@ export default defineConfig({
           items: [
             { text: 'useFresh', link: '/guide/vue/use-fresh' },
             { text: 'useMounted', link: '/guide/vue/use-mounted' },
+            { text: 'usePresenceState', link: '/guide/vue/use-presence-state' },
           ],
         },
         {

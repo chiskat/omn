@@ -63,6 +63,7 @@ npm add omn
 
 - [`useFresh`](./references/react/use-fresh.md): 类似 `useMemo`，但可被定时或窗口重新可见时自动重新计算
 - [`useMounted`](./references/react/use-mounted.md): 当前组件是否已被挂载到客户端
+- [`usePresenceState`](./references/react/use-presence-state.md): 拆分挂载状态与过渡状态的 `useState`，配合延迟实现 DOM 渐入/渐出过渡动效
 
 ## Vue
 

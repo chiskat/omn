@@ -101,6 +101,7 @@ export default defineConfig({
           items: [
             { text: 'useFresh', link: '/guide/react/use-fresh' },
             { text: 'useMounted', link: '/guide/react/use-mounted' },
+            { text: 'usePresenceState', link: '/guide/react/use-presence-state' },
           ],
         },
         {

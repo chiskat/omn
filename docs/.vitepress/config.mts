@@ -115,6 +115,11 @@ export default defineConfig({
           ],
         },
         {
+          text: '杂项',
+          collapsed: true,
+          items: [{ text: 'structuralSharing', link: '/guide/misc/structural-sharing' }],
+        },
+        {
           text: '其它',
           collapsed: true,
           items: [{ text: 'OmnError', link: '/guide/shared/omn-error' }],

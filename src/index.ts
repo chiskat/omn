@@ -39,4 +39,6 @@ export { retry, type RetryResult, type RetryOptions } from './core/common/retry'
 export { shallow, type ShallowOptions } from './core/common/shallow'
 export { sleep } from './core/common/sleep'
 
+export { structuralSharing, type StructuralSharingOptions } from './core/misc/structural-sharing'
+
 export { OmnError } from './shared/omn-error'

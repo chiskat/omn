@@ -72,6 +72,10 @@ npm add omn
 - [`useMounted`](./references/vue/use-mounted.md): 当前组件是否已被挂载到客户端
 - [`usePresenceState`](./references/vue/use-presence-state.md): 从布尔值来源派生出组件状态与过渡状态，配合延迟实现 DOM 渐入/渐出过渡动效
 
+## 杂项
+
+- [`structuralSharing`](./references/misc/structural-sharing.md): 实现 TanStack Query 的结构化共享，允许覆写等值比较函数，让 `Date` 等对象的引用保持稳定
+
 ## 其它
 
 - [`OmnError`](./references/shared/omn-error.md): 可用于判断某错误对象是否由 `omn` 抛出

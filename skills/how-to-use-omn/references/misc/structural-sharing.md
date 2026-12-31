@@ -1,0 +1,1 @@
+../../../../docs/guide/misc/structural-sharing.md

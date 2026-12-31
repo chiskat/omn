@@ -33,6 +33,22 @@ pnpm docs:dev     # 启动 Vitepress 文档开发
 pnpm docs:build   # 打包编译 Vitepress 文档
 ```
 
+## 版本发布
+
+本项目使用 [Changesets](https://changesets.dev) 管理版本号和 CHANGELOG，发布由 GitHub Actions 自动完成，`main` 分支为发布分支。
+
+```bash
+pnpm changeset               # 交互式创建 changeset，描述本次变更及其版本等级
+pnpm changeset status        # 查看待发布版本
+pnpm changeset pre enter rc  # 进入 rc 预发布模式
+pnpm changeset pre exit      # 退出预发布模式，恢复正常版本
+```
+
+- 日常开发时，每个需要进入 CHANGELOG 的改动都应附带一个 changeset 文件，文件放在 `/.changeset` 下，随 PR 一起提交
+- 推送或合并到 `main` 后，CI 会自动创建（或更新）名为 “发布新版本” 的 PR，合并该 PR 即完成 `npm publish`、打 Git tag 以及创建 GitHub Release
+- 预发布模式下，自动 PR 会将版本号升为 `x.y.z-rc.N` 并发布到 npm 的 `rc` dist-tag；退出预发布后，自动 PR 会发布正式版
+- 推送分支为 `main` 时，Changesets 需要读取 commit 信息生成 CHANGELOG 链接，因此本地手动执行 `pnpm version-packages` 前需要设置 `GITHUB_TOKEN` 环境变量
+
 # 项目目录结构
 
 ```

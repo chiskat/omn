@@ -53,6 +53,9 @@
     "prepare": "husky",
     "prepack": "npx unsymlink ./skills/how-to-use-omn/references",
     "build": "rollup -c",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "pnpm build && changeset publish",
     "format": "prettier --list-different .",
     "lint": "eslint",
     "check-types": "tsc --noEmit",
@@ -64,6 +67,8 @@
     "docs:preview": "vitepress preview docs"
   },
   "devDependencies": {
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.2.0",
     "@commitlint/cli": "^19.8.0",
     "@commitlint/config-conventional": "^19.8.0",
     "@commitlint/cz-commitlint": "^19.8.0",

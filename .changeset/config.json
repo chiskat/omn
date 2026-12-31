@@ -2,5 +2,8 @@
   "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
   "baseBranch": "main",
   "access": "public",
-  "changelog": ["@changesets/changelog-github", { "repo": "chiskat/omn" }]
+  "changelog": [
+    "@changesets/changelog-github",
+    { "repo": "chiskat/omn", "template": "\n- {summary} {ref} by {authors}" }
+  ]
 }

@@ -1,6 +1,6 @@
 import { set } from 'lodash-es'
 
-import { metadataKey, type FormDataMetadata } from './_form-data-helpers'
+import { isRecord, metadataKey, type FormDataMetadata } from './_form-data-helpers'
 import { OmnError } from '../../shared/omn-error'
 
 export interface FromFormDataOptions {
@@ -53,8 +53,7 @@ export function fromFormData<T extends Record<string, unknown> = Record<string, 
   }
 
   if (
-    !metadata ||
-    typeof metadata !== 'object' ||
+    !isRecord(metadata) ||
     !Array.isArray(metadata.containers) ||
     !Array.isArray(metadata.files) ||
     !Array.isArray(metadata.undefinedValues) ||

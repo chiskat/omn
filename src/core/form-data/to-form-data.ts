@@ -1,6 +1,4 @@
-import { isPlainObject } from 'lodash-es'
-
-import { metadataKey, type FormDataMetadata } from './_form-data-helpers'
+import { isFileLike, isRecord, metadataKey, type FormDataMetadata } from './_form-data-helpers'
 import { OmnError } from '../../shared/omn-error'
 
 export interface ToFormDataOptions {
@@ -24,7 +22,7 @@ export interface ToFormDataOptions {
  * const formData = toFormData({ user: { name: 'Ada' }, files: [file] })
  */
 export function toFormData(input: Record<string, unknown>, options?: ToFormDataOptions): FormData {
-  if (!isPlainObject(input)) {
+  if (!isRecord(input)) {
     throw new OmnError(toFormData.name, '输入必须是普通对象。')
   }
 
@@ -43,7 +41,7 @@ export function toFormData(input: Record<string, unknown>, options?: ToFormDataO
       return
     }
 
-    if (value instanceof Blob) {
+    if (isFileLike(value)) {
       if (path === metaField) {
         throw new OmnError(toFormData.name, `"${metaField}" 是保留键，不能用作字段名。`)
       }
@@ -53,7 +51,7 @@ export function toFormData(input: Record<string, unknown>, options?: ToFormDataO
       return
     }
 
-    if (Array.isArray(value) || isPlainObject(value)) {
+    if (Array.isArray(value) || isRecord(value)) {
       if (path) {
         metadata.containers.push({ path, type: Array.isArray(value) ? 'array' : 'object' })
       }

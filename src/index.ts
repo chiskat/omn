@@ -1,4 +1,5 @@
 export { fromFormData, type FromFormDataOptions } from './core/form-data/from-form-data'
+export { isContainsFile } from './core/form-data/is-contains-file'
 export { toFormData, type ToFormDataOptions } from './core/form-data/to-form-data'
 
 export { regular, type RegularOptions } from './core/regular/regular'

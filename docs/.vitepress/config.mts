@@ -60,6 +60,7 @@ export default defineConfig({
           collapsed: true,
           items: [
             { text: 'fromFormData', link: '/guide/form-data/from-form-data' },
+            { text: 'isContainsFile', link: '/guide/form-data/is-contains-file' },
             { text: 'toFormData', link: '/guide/form-data/to-form-data' },
           ],
         },

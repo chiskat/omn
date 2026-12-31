@@ -34,6 +34,7 @@ npm add omn
 ## FormData
 
 - [`fromFormData`](./references/form-data/from-form-data.md): 与 `toFormData` 配套使用，将其生成的 `FormData` 还原为对象，保留原始结构和数据
+- [`isContainsFile`](./references/form-data/is-contains-file.md): 判断输入对象中是否包含文件
 - [`toFormData`](./references/form-data/to-form-data.md): 将可能包含文件属性的对象转为 `FormData`，传输后可通过 `fromFormData` 还原回来
 
 ## 周期触发

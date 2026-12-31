@@ -13,8 +13,8 @@ import { usePresenceState } from 'omn/react'
 
 默认使用 `requestAnimationFrame` 调度过渡状态更新；运行环境不存在该 API 时，会自动改用 `setTimeout` 代替。也可以通过 `customRaf` 配置项自定义帧调度函数。
 
-::: warning
-`delay` 应与 CSS 过渡时长保持一致。
+::: warning 注意事项
+配置项 `delay` 应与 CSS 过渡时长保持一致。
 :::
 
 ## 示例

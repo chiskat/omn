@@ -1,6 +1,6 @@
 import { isPlainObject } from 'lodash-es'
 
-import { metadataKey, type FormDataMetadata } from './_utils'
+import { metadataKey, type FormDataMetadata } from './_form-data-helpers'
 import { OmnError } from '../../shared/omn-error'
 
 export interface ToFormDataOptions {
